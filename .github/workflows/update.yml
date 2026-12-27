@@ -1,0 +1,33 @@
+# Copies the Homebrew formula from the latest stable release of each program. It needs no token of its
+# own: releases are public, and this repository can write to itself.
+name: Update formulas
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Copy the formulas
+        run: |
+          for repo in alexcolls/gmail-cli; do
+            name=${repo#*/}
+            gh release download --repo "$repo" --pattern "$name.rb" --dir Formula --clobber
+          done
+      - name: Save them if they changed
+        run: |
+          git add Formula
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update formulas"
+          git push
