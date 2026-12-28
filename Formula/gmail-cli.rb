@@ -1,25 +1,25 @@
 class GmailCli < Formula
   desc "Unofficial command line and full-screen inbox for Gmail"
   homepage "https://github.com/alexcolls/gmail-cli"
-  version "1.0.0"
+  version "1.0.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/alexcolls/gmail-cli/releases/download/v1.0.0/gmail-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "db8d60aa3a6032c1a28a32e133cff59885bf256f6d7e3a2539107e694737a4aa"
+      url "https://github.com/alexcolls/gmail-cli/releases/download/v1.0.1/gmail-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "66f8a8a4b0a10e51192cc9cbea8fccb1ad73a7249c9ff7ce6453417da5647be4"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/alexcolls/gmail-cli/releases/download/v1.0.0/gmail-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "ad6e3c15a2a4ba2957918fa96ac28558341f781286a3264625b8de575f6b9067"
+      url "https://github.com/alexcolls/gmail-cli/releases/download/v1.0.1/gmail-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "f940e339386661bf3475c2fb48091c9e760b137a4c0dc94f3d0df64eda6f0b32"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/alexcolls/gmail-cli/releases/download/v1.0.0/gmail-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "c0096a073c77f7bc7d76dcfd0ae35935069a9191223d32fea7da74dc9637e77d"
+      url "https://github.com/alexcolls/gmail-cli/releases/download/v1.0.1/gmail-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "cc09cde356ea31b605e4ca8249f1ac5efc12a0d0fa04cd35279e28e0128b97a3"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/alexcolls/gmail-cli/releases/download/v1.0.0/gmail-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "4d58b222e984ae49bc2fc8ca8489a57cb9ce0c8377242e3dd26a388742b937c8"
+      url "https://github.com/alexcolls/gmail-cli/releases/download/v1.0.1/gmail-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "71a19275a6ac735316b184ba7792454ffed78b45d6f0aa018344956563110e89"
     end
   end
   license "MIT"
